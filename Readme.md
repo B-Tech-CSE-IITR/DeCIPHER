@@ -1,5 +1,136 @@
 # DeCIPHER
 
+## Clone Repository (Submodules + Large Files)
+
+This repository uses:
+
+- **Git submodules** for dependencies:
+  - `llvm/llvm-project`
+  - `klee-workspace/klee`
+  - `klee-workspace/klee-uclibc`
+  - `klee-workspace/stp`
+  - `orchestra`
+- **Git LFS** for large evaluation datasets:
+  - `evaluation_suite/juliet_micro/juliet_v1.3.zip`
+  - `evaluation_suite/lava_corpus.tar.xz`
+
+### 1. Install Git + Git LFS
+
+follow instructions for your OS from <https://git-lfs.com/> to install Git LFS, then run:
+
+Verify:
+
+```bash
+git lfs version
+```
+
+### Note
+
+make sure to add `$HOME/.local/bin` to your `PATH` if not already (e.g. via `.bashrc`):
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+---
+
+### 2. Clone the repository
+
+Clone with all submodules:
+
+```bash
+git clone --recurse-submodules git@github.com:B-Tech-CSE-IITR/DeCIPHER.git
+
+cd DeCIPHER
+```
+
+If already cloned:
+
+```bash
+git submodule update --init --recursive
+```
+
+---
+
+### 3. Download large files (Git LFS)
+
+Fetch all LFS-managed artifacts:
+
+```bash
+git lfs pull
+```
+
+Verify:
+
+```bash
+git lfs ls-files
+```
+
+Expected:
+
+```text
+evaluation_suite/juliet_micro/juliet_v1.3.zip
+evaluation_suite/lava_corpus.tar.xz
+```
+
+---
+
+### 4. Create LLVM-16 worktree
+
+LLVM-16 is intentionally **not committed**.
+
+Create it locally:
+
+```bash
+cd llvm/llvm-project
+
+git worktree add ../llvm16 llvmorg-16.0.6
+
+```
+
+Result:
+
+```text
+llvm/
+├── llvm-project/
+└── llvm16/
+```
+
+Verify:
+
+```bash
+git -C llvm/llvm-project worktree list
+```
+
+---
+
+### 5. Verify setup
+
+Check submodules:
+
+```bash
+git submodule status
+```
+
+Expected modules:
+
+```text
+klee-workspace/klee
+klee-workspace/klee-uclibc
+klee-workspace/stp
+llvm/llvm-project
+orchestra
+```
+
+Check datasets:
+
+```bash
+ls evaluation_suite/juliet_micro/juliet_v1.3.zip
+ls evaluation_suite/lava_corpus.tar.xz
+```
+
+If files appear, clone completed successfully.
+
 ## Build & Installation
 
 This document provides a concise, ordered set of steps to build the main components used in this workspace. Follow the steps in order: 1) LLVM, 2) KLEE, 3) rev.ng.
@@ -17,19 +148,6 @@ Install python dependencies:
 
 ```bash
 pip3 install -r requirements.txt
-```
-
-Install git-lfs
-
-```bash
-cd tools/git-lfs-3.7.1
-./install.sh
-```
-
-make sure to add `$HOME/.local/bin` to your `PATH` if not already (e.g. via `.bashrc`):
-
-```bash
-export PATH="$HOME/.local/bin:$PATH"
 ```
 
 Adjust package list to your distribution as needed.
