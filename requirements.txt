@@ -1,0 +1,25 @@
+attrs==26.1.0
+blessed==1.39.0
+decorator==4.4.2
+enlighten==1.9.0
+fuzzywuzzy==0.18.0
+graphlib-backport==1.0.3
+jsonschema==3.2.0
+loguru==0.5.3
+markdown-it-py==4.2.0
+mdurl==0.1.2
+networkx==2.5.1
+orchestra @ https://github.com/revng/revng-orchestra/archive/master.zip#sha256=6b8a2b1ff838a2559398e42b8ad1c76f2326cde9546ca24a00f7b193679b9c36
+packaging==26.2
+prefixed==0.9.0
+pydot==1.4.2
+pyelftools==0.32
+Pygments==2.20.0
+pyparsing==3.3.2
+pyrsistent==0.20.0
+PyYAML==6.0.3
+rich==15.0.0
+setuptools==82.0.1
+six==1.17.0
+tqdm==4.60.0
+wcwidth==0.7.0

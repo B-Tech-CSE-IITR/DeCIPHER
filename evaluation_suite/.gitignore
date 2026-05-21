@@ -1,0 +1,39 @@
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# Common editor/OS noise
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Evaluation outputs
+results/
+
+# Local toolchains and build/install artifacts
+svf/
+svf-build/
+svf-install/
+svf-install-llvm16/
+local_lib/
+
+# Juliet local build outputs
+juliet_micro/build/
+juliet_micro/build_*/
+juliet_taint/build/
+
+# Local LAVA corpus copies (keep README tracked if needed)
+lava_corpus/LAVA-1/
+lava_corpus/LAVA-M/
+# lava_corpus.tar.xz

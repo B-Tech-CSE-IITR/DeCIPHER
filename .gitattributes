@@ -1,0 +1,2 @@
+evaluation_suite/juliet_micro/juliet_v1.3.zip filter=lfs diff=lfs merge=lfs -text
+evaluation_suite/lava_corpus.tar.xz filter=lfs diff=lfs merge=lfs -text

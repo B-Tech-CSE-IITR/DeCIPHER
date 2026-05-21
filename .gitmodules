@@ -1,0 +1,15 @@
+[submodule "klee-workspace/klee"]
+	path = klee-workspace/klee
+	url = https://github.com/klee/klee.git
+[submodule "klee-workspace/klee-uclibc"]
+	path = klee-workspace/klee-uclibc
+	url = https://github.com/klee/klee-uclibc.git
+[submodule "llvm/llvm-project"]
+	path = llvm/llvm-project
+	url = https://github.com/llvm/llvm-project.git
+[submodule "orchestra"]
+	path = orchestra
+	url = https://github.com/revng/orchestra.git
+[submodule "klee-workspace/stp"]
+	path = klee-workspace/stp
+	url = https://github.com/stp/stp.git
